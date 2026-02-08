@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #b24592, #f15f79);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+
+  h1 {
+    color: red;
+    font-weight: bold;
+    font-size: 1.8em;
+  }
+
+  .buttons {
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .yes {
+    background: #2ecc71;
+    color: white;
+  }
+
+  .no {
+    background: black;
+    color: white;
+  }
+
+  .message {
+    margin-top: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+  }
+
+  .red {
+    color: red;
+  }
+
+  .rose {
+    font-size: 2.5em;
+    margin: 10px 0;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes 💗</button>
+    <button class="no" onclick="noClick()">No 😭</button>
+  </div>
+
+  <div class="message" id="message"></div>
+</div>
+
+<audio id="music">
+  <source src="https://audio.jukehost.co.uk/9qYwHnW7bLabyrinth.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let noCount = 0;
+  const message = document.getElementById("message");
+  const question = document.getElementById("question");
+  const music = document.getElementById("music");
+
+  // GET NAME FROM URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get("name");
+
+  if (name) {
+    question.innerHTML = `<b style="color:red">${name}</b>, will you be my Valentine? ❤️`;
+  }
+
+  function noClick() {
+    noCount++;
+    if (noCount === 1) {
+      message.innerHTML = "<span class='red'><b>Come on, Click Yes!</b></span>";
+    } else {
+      message.innerHTML = "You can't escape destiny! 💝";
+    }
+  }
+
+  function yesClick() {
+    question.innerHTML = "Yay!!! 🎉";
+    message.innerHTML = `
+      <div class="rose">🌹🌹🌹</div>
+      <div class="red"><b>I knew you'd say yes!</b></div>
+      <div>You made me the happiest 💖</div>
+    `;
+    music.play();
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "💗" : "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 300);
+</script>
+
+</body>
+</html>
